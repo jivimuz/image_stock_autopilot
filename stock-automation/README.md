@@ -15,7 +15,8 @@ from the other. Install either or both independently.
 |---|---|
 | Niche scoring/ranking (fixed rubric) | **Working**, pure Python, tested |
 | Collection coherence validation (no duplicate shots/use-cases) | **Working**, tested |
-| Image generation (OpenAI `gpt-image-1`, Google `imagen-4.0`) | **Working**, real HTTP calls — needs `OPENAI_API_KEY` or `GOOGLE_API_KEY` |
+| Image generation — agent-native path | **Working**, no API key — if your agent runtime has its own image-generation tool (e.g. Google Antigravity's built-in Nano Banana), SKILL.md has it generate directly and hand the file to `register-generated` / `register-preview` |
+| Image generation — external provider path | **Working**, real HTTP calls to OpenAI `gpt-image-1` or Google `imagen-4.0` — fallback for agents with no native image tool; needs `OPENAI_API_KEY` or `GOOGLE_API_KEY` |
 | Quality control (technical checks) | **Working**, real pixel analysis (PIL), tested |
 | Quality control (anatomy/hands/faces/artifacts/etc.) | **Working**, but requires Claude's own visual inspection during the skill run — this is by design (see below), not a stub |
 | Image processing (JPEG/sRGB export, size limits) | **Working**, tested |
@@ -72,6 +73,13 @@ playwright install chromium   # only needed for actual marketplace uploads
 cp .env.example .env
 # edit .env: set OPENAI_API_KEY and/or GOOGLE_API_KEY
 ```
+
+The API key step is only needed if your agent runtime has **no** native
+image-generation tool of its own. If it does (e.g. Google Antigravity's
+built-in Nano Banana image generation), skip `.env` entirely — SKILL.md
+instructs the agent to check for and prefer that native capability
+first, registering the result with `register-generated`/
+`register-preview` instead of calling an external API.
 
 ### Installing the skills
 

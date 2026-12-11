@@ -65,6 +65,11 @@ def cmd_plan_collection(args: argparse.Namespace) -> None:
 
 
 def cmd_generate_image(args: argparse.Namespace) -> None:
+    """Calls an external provider (OpenAI/Google) via its API key. Use this
+    only when the agent running this skill has NO native image-generation
+    capability of its own — see `register-generated` below for the
+    preferred path when it does (e.g. Google Antigravity's built-in
+    Nano Banana image generation), which needs no API key at all."""
     provider = get_configured_provider()
     req = ImageGenerationRequest(
         prompt=args.prompt,
@@ -85,6 +90,33 @@ def cmd_generate_image(args: argparse.Namespace) -> None:
             status="generated",
         ))
     print(json.dumps([img.__dict__ for img in images], indent=2))
+
+
+def cmd_register_generated(args: argparse.Namespace) -> None:
+    """Registers an image the AGENT ITSELF generated with its own native
+    image-generation tool (e.g. Nano Banana in Google Antigravity, or any
+    other image-gen capability available directly to the running agent),
+    instead of calling an external provider through `generate-image`. This
+    needs no API key — the agent already produced the file; this command
+    just validates it exists and records it in the tracker so every
+    downstream step (QC, processing, metadata, compliance) works exactly
+    the same regardless of how the image was produced."""
+    file_path = Path(args.file)
+    if not file_path.exists():
+        print(json.dumps({"status": "error", "error": f"File not found: {file_path}"}, indent=2))
+        sys.exit(1)
+    audit_event("generate-adobe", "generation", "image_registered_agent_native", {
+        "shot_id": args.shot_id, "file": str(file_path), "aspect_ratio": args.aspect_ratio,
+    })
+    tracker.upsert(tracker.SubmissionRecord(
+        image_id=args.image_id, marketplace=MARKETPLACE, niche=args.niche,
+        collection=args.collection, shot_id=args.shot_id, file_path=str(file_path),
+        status="generated",
+    ))
+    print(json.dumps({
+        "status": "registered", "provider": "agent_native", "file": str(file_path),
+        "image_id": args.image_id,
+    }, indent=2))
 
 
 def cmd_run_qc(args: argparse.Namespace) -> None:
@@ -229,6 +261,11 @@ def main() -> None:
     for arg in ["--prompt", "--negative-prompt", "--aspect-ratio", "--style", "--out-dir", "--image-id", "--shot-id", "--niche", "--collection"]:
         p.add_argument(arg, required=arg not in ("--negative-prompt", "--style"))
     p.set_defaults(func=cmd_generate_image, negative_prompt=None, style="photorealistic stock photography")
+
+    p = sub.add_parser("register-generated")
+    for arg in ["--file", "--aspect-ratio", "--image-id", "--shot-id", "--niche", "--collection"]:
+        p.add_argument(arg, required=True)
+    p.set_defaults(func=cmd_register_generated)
 
     p = sub.add_parser("run-qc")
     for arg in ["--file", "--shot-id", "--image-id", "--niche", "--collection", "--semantic-review-file"]:

@@ -95,7 +95,31 @@ Fix and re-run until it reports `"status": "valid"`.
 
 ## Workflow C — Image Generation
 
-For each shot and each of its `aspect_ratios`:
+**First, check whether the agent running this skill already has its own
+native image-generation capability** — for example, Google Antigravity's
+built-in Nano Banana image generation, or any image-generation tool
+listed directly in your own tool/function list. If so, **prefer it over
+calling an external API**: it needs no API key, no setup, and nothing in
+`.env`.
+
+**Path 1 — agent-native generation (preferred when available):** for
+each shot and each of its `aspect_ratios`, generate the image yourself
+using your own native capability, following the shot's `prompt`/
+`negative_prompt`/`aspect_ratio`/professional stock-photography
+direction (see below). Save the output file (e.g. under
+`output/adobe/<niche>/generated/`), then register it in the tracker so
+every downstream step works identically regardless of how the image was
+produced:
+
+```bash
+python3 scripts/adobe_pipeline.py register-generated \
+  --file "<path to the image you just generated>" --aspect-ratio "<ratio>" \
+  --image-id "<shot_id>-<ratio>" --shot-id "<shot_id>" \
+  --niche "<niche>" --collection "<niche>"
+```
+
+**Path 2 — external provider via API key (fallback when no native
+capability exists):**
 
 ```bash
 python3 scripts/adobe_pipeline.py generate-image \
@@ -111,13 +135,15 @@ This calls whichever provider is configured in `config/providers.yaml`
 configured API key, the command fails fast with
 `ProviderUnavailableError`: **STOP and tell the user which environment
 variable to set** (see `.env.example`) rather than fabricating an image
-or silently skipping the shot.
+or silently skipping the shot. Do not fall back to this path just
+because it's familiar — always check for a native capability first.
 
-Write prompts using professional stock-photography direction: natural
-lighting, realistic textures, accurate anatomy/hands, clean backgrounds,
-no accidental text/logos/watermarks/copyrighted characters, no imitation
-of a specific identifiable artist's style. Vary camera angle, lighting
-and negative space across the collection as planned in Workflow B.
+Whichever path you use, write/generate with professional
+stock-photography direction: natural lighting, realistic textures,
+accurate anatomy/hands, clean backgrounds, no accidental
+text/logos/watermarks/copyrighted characters, no imitation of a specific
+identifiable artist's style. Vary camera angle, lighting and negative
+space across the collection as planned in Workflow B.
 
 ## Workflow D — Quality Control
 

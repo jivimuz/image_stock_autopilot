@@ -100,9 +100,13 @@ def cmd_plan_assets(args: argparse.Namespace) -> None:
 
 
 def cmd_generate_preview(args: argparse.Namespace) -> None:
-    """Generates an AI image strictly as role=ai_preview. The pipeline
-    never offers a path from here to ORIGINAL_DOWNLOADABLE — that role is
-    only reachable via `validate-original` on user-supplied material."""
+    """Generates an AI image strictly as role=ai_preview, via an external
+    provider API key. The pipeline never offers a path from here to
+    ORIGINAL_DOWNLOADABLE — that role is only reachable via
+    `validate-original` on user-supplied material. Use `register-preview`
+    instead when the agent running this skill has its own native
+    image-generation capability (e.g. Nano Banana in Google Antigravity)
+    — no API key needed there."""
     provider = get_configured_provider()
     req = ImageGenerationRequest(
         prompt=args.prompt, negative_prompt=args.negative_prompt,
@@ -120,6 +124,30 @@ def cmd_generate_preview(args: argparse.Namespace) -> None:
             status="generated",
         ))
     print(json.dumps([dict(img.__dict__, role="ai_preview") for img in images], indent=2))
+
+
+def cmd_register_preview(args: argparse.Namespace) -> None:
+    """Registers an ai_preview image the AGENT ITSELF generated with its
+    own native image-generation tool, instead of calling an external
+    provider through `generate-preview`. Needs no API key. Still strictly
+    role=ai_preview — this command never makes an asset eligible for
+    submission; see core/compliance/envato_rules.py."""
+    file_path = Path(args.file)
+    if not file_path.exists():
+        print(json.dumps({"status": "error", "error": f"File not found: {file_path}"}, indent=2))
+        sys.exit(1)
+    audit_event("generate-envato", "generation", "ai_preview_registered_agent_native", {
+        "asset_id": args.asset_id, "file": str(file_path), "role": "ai_preview",
+    })
+    tracker.upsert(tracker.SubmissionRecord(
+        image_id=args.asset_id, marketplace=MARKETPLACE, niche=args.niche,
+        collection=args.collection, shot_id=args.asset_id, file_path=str(file_path),
+        status="generated",
+    ))
+    print(json.dumps({
+        "status": "registered", "provider": "agent_native", "role": "ai_preview",
+        "file": str(file_path), "asset_id": args.asset_id,
+    }, indent=2))
 
 
 def cmd_run_qc(args: argparse.Namespace) -> None:
@@ -252,6 +280,11 @@ def main() -> None:
     for arg in ["--prompt", "--negative-prompt", "--aspect-ratio", "--style", "--out-dir", "--asset-id", "--niche", "--collection"]:
         p.add_argument(arg, required=arg not in ("--negative-prompt", "--style"))
     p.set_defaults(func=cmd_generate_preview, negative_prompt=None, style="photorealistic stock photography")
+
+    p = sub.add_parser("register-preview")
+    for arg in ["--file", "--aspect-ratio", "--asset-id", "--niche", "--collection"]:
+        p.add_argument(arg, required=True)
+    p.set_defaults(func=cmd_register_preview)
 
     p = sub.add_parser("run-qc")
     for arg in ["--file", "--shot-id", "--asset-id", "--niche", "--collection", "--semantic-review-file"]:

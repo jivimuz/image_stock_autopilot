@@ -91,7 +91,24 @@ rather than arguing with the rejection.
 
 ## Workflow C — Image Generation (previews only)
 
-For `ai_preview` assets only:
+**First, check whether the agent running this skill already has its own
+native image-generation capability** (e.g. Google Antigravity's built-in
+Nano Banana image generation, or any image-generation tool in your own
+tool list). Prefer it — no API key needed.
+
+**Path 1 — agent-native generation (preferred when available):**
+generate each `ai_preview` asset yourself with your own capability, save
+the file (e.g. under `output/envato/<niche>/previews/`), then register
+it:
+
+```bash
+python3 scripts/envato_pipeline.py register-preview \
+  --file "<path to the image you just generated>" --aspect-ratio "<ratio>" \
+  --asset-id "<asset_id>" --niche "<niche>" --collection "<niche>"
+```
+
+**Path 2 — external provider via API key (fallback):** for `ai_preview`
+assets only:
 
 ```bash
 python3 scripts/envato_pipeline.py generate-preview \
@@ -102,10 +119,13 @@ python3 scripts/envato_pipeline.py generate-preview \
 
 Same provider abstraction and failure behavior as generate-adobe
 (`ProviderUnavailableError` if no provider is configured — stop and tell
-the user which environment variable to set). Use professional-quality
-prompts (natural lighting, accurate anatomy, clean composition, no
-accidental text/logos/watermarks) even though these are previews —
-sloppy previews are still a bad user experience internally.
+the user which environment variable to set). Whichever path you use,
+use professional-quality prompts/generation (natural lighting, accurate
+anatomy, clean composition, no accidental text/logos/watermarks) even
+though these are previews — sloppy previews are still a bad user
+experience internally. Either path still only ever produces
+`role: ai_preview` — neither registers an asset as eligible for
+submission.
 
 Run the same QC as generate-adobe on every preview (visual inspection +
 script):
