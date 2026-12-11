@@ -1,0 +1,25 @@
+{
+  "_comment": "Same shape as generate-adobe's template, but research here is scoped to Envato's current eligible categories/buyer demand, not Adobe Stock search demand.",
+  "candidates": [
+    {
+      "name": "Minimalist Social Media Template Packs",
+      "category": "Graphic Templates",
+      "scores": {
+        "demand": 0,
+        "competition_opportunity": 0,
+        "commercial_usefulness": 0,
+        "visual_differentiation": 0,
+        "production_feasibility": 0
+      },
+      "evidence": {
+        "demand": "cite Envato Elements/GraphicRiver trend signals found",
+        "competition_opportunity": "cite how saturated existing listings look",
+        "commercial_usefulness": "name the buyer types and use cases",
+        "visual_differentiation": "what makes this distinct from existing listings",
+        "production_feasibility": "feasible content type given current Envato author/category restrictions"
+      },
+      "seasonal_window": null,
+      "notes": "Must be a category currently open for submissions by an existing approved author. Stock Photography is NOT eligible (see core/compliance/envato_rules.py)."
+    }
+  ]
+}

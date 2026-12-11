@@ -1,0 +1,16 @@
+{
+  "_comment": "Same QC categories as generate-adobe, applied here only to ai_preview assets (QC still matters even for previews — they represent your creative direction).",
+  "anatomical_accuracy": {"passed": true, "notes": ""},
+  "hands_and_fingers": {"passed": true, "notes": ""},
+  "faces_and_eyes": {"passed": true, "notes": ""},
+  "object_geometry": {"passed": true, "notes": ""},
+  "lighting_consistency": {"passed": true, "notes": ""},
+  "perspective": {"passed": true, "notes": ""},
+  "shadows": {"passed": true, "notes": ""},
+  "reflections": {"passed": true, "notes": ""},
+  "artifacts": {"passed": true, "notes": ""},
+  "unwanted_text": {"passed": true, "notes": ""},
+  "compression_artifacts": {"passed": true, "notes": ""},
+  "commercial_usability": {"passed": true, "notes": ""},
+  "visual_originality": {"passed": true, "notes": ""}
+}

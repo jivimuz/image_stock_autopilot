@@ -1,0 +1,30 @@
+{
+  "candidates": [
+    {
+      "name": "Modern Remote Work",
+      "category": "Business and remote work",
+      "scores": {"demand": 82, "competition_opportunity": 58, "commercial_usefulness": 90, "visual_differentiation": 55, "production_feasibility": 88},
+      "evidence": {
+        "demand": "Sample research note: hybrid-work content stays in steady corporate-blog/HR demand year round.",
+        "competition_opportunity": "Sample research note: generic 'laptop at desk' shots are saturated; specific sub-scenes (video call, co-working, digital nomad) are less so.",
+        "commercial_usefulness": "Sample research note: used by HR, SaaS marketing, coworking brands, business publications.",
+        "visual_differentiation": "Sample research note: distinct sub-scenes planned in the collection avoid the single generic composition.",
+        "production_feasibility": "Sample research note: photorealistic office/desk scenes are a strong fit for current providers."
+      },
+      "notes": "Demo candidate #1"
+    },
+    {
+      "name": "Generic Handshake Business Photo",
+      "category": "Business",
+      "scores": {"demand": 35, "competition_opportunity": 8, "commercial_usefulness": 40, "visual_differentiation": 10, "production_feasibility": 95},
+      "evidence": {
+        "demand": "Sample research note: evergreen but flat demand.",
+        "competition_opportunity": "Sample research note: one of the most oversaturated stock categories in existence.",
+        "commercial_usefulness": "Sample research note: generic, low differentiation for buyers.",
+        "visual_differentiation": "Sample research note: near-zero differentiation from thousands of existing assets.",
+        "production_feasibility": "Sample research note: trivially easy to generate."
+      },
+      "notes": "Demo candidate #2 — intentionally weak, to show the scorer correctly deprioritizing an oversaturated, low-differentiation niche despite high feasibility."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "asset_id": "original-photo-001",
+  "ownership_confirmed": true,
+  "commercial_rights_confirmed": true,
+  "model_release_on_file": null,
+  "property_release_on_file": null,
+  "technical_requirements_met": true,
+  "notes": "Demo data: simulates a user who supplied their own photograph and confirmed, in the conversation, that they captured it themselves and hold full commercial rights to it (no people or recognizable private property in frame)."
+}

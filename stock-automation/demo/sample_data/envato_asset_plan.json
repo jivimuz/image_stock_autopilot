@@ -1,0 +1,10 @@
+{
+  "niche": "Minimalist Social Media Template Packs",
+  "category": "Graphic Templates",
+  "assets": [
+    {"asset_id": "preview-concept-001", "role": "ai_preview", "is_ai_generated": true,
+     "description": "AI-generated mockup used only to visualize the feed-preview imagery slot; never shipped in the downloadable .zip."},
+    {"asset_id": "original-photo-001", "role": "original_downloadable", "is_ai_generated": false,
+     "description": "User-supplied original flat-lay photograph considered for inclusion as a downloadable background asset."}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "anatomical_accuracy": {"passed": true, "notes": "Body proportions fine."},
+  "hands_and_fingers": {"passed": false, "notes": "Left hand shows six fingers with a fused knuckle — classic generative artifact, must regenerate."},
+  "faces_and_eyes": {"passed": true, "notes": "Fine."},
+  "object_geometry": {"passed": true, "notes": "Fine."},
+  "lighting_consistency": {"passed": true, "notes": "Fine."},
+  "perspective": {"passed": true, "notes": "Fine."},
+  "shadows": {"passed": true, "notes": "Fine."},
+  "reflections": {"passed": true, "notes": "Fine."},
+  "artifacts": {"passed": true, "notes": "Fine."},
+  "unwanted_text": {"passed": true, "notes": "Fine."},
+  "compression_artifacts": {"passed": true, "notes": "Fine."},
+  "commercial_usability": {"passed": true, "notes": "Fine."},
+  "visual_originality": {"passed": true, "notes": "Fine."}
+}

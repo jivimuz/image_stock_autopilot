@@ -1,0 +1,30 @@
+{
+  "candidates": [
+    {
+      "name": "Minimalist Social Media Template Packs",
+      "category": "Graphic Templates",
+      "scores": {"demand": 70, "competition_opportunity": 45, "commercial_usefulness": 75, "visual_differentiation": 50, "production_feasibility": 60},
+      "evidence": {
+        "demand": "Sample research note: steady small-business/creator demand for ready-made social templates.",
+        "competition_opportunity": "Sample research note: broad category but niche angles (e.g. minimalist aesthetic) are less saturated.",
+        "commercial_usefulness": "Sample research note: directly usable by small businesses and freelancers.",
+        "visual_differentiation": "Sample research note: distinct visual direction vs. typical busy/colorful templates.",
+        "production_feasibility": "Sample research note: feasible with original design work + optional AI-preview concepting only."
+      },
+      "notes": "Demo candidate — a category genuinely open to original (non-photography) submissions, unlike Stock Photography."
+    },
+    {
+      "name": "AI-Generated Lifestyle Stock Photos",
+      "category": "Stock Photography",
+      "scores": {"demand": 85, "competition_opportunity": 70, "commercial_usefulness": 85, "visual_differentiation": 60, "production_feasibility": 90},
+      "evidence": {
+        "demand": "Sample research note: would be high demand in the abstract.",
+        "competition_opportunity": "Sample research note: looks attractive on paper.",
+        "commercial_usefulness": "Sample research note: looks attractive on paper.",
+        "visual_differentiation": "Sample research note: looks attractive on paper.",
+        "production_feasibility": "Sample research note: trivial to generate."
+      },
+      "notes": "Demo candidate — included DELIBERATELY to prove the pipeline will refuse this niche: Stock Photography is excluded from Envato's reopening plans and AI content can't be a downloadable product there regardless of how attractive the scores look."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "_comment": "Input for `adobe_pipeline.py check-compliance`. Never guess true/false on release/fictional fields — if genuinely unsure, stop and ask the user instead of filling this in.",
+  "title": "Professional using laptop at sunlit home office desk",
+  "keywords": ["remote work", "home office", "work from home", "digital nomad", "laptop", "freelancer", "productivity", "business professional", "modern workspace", "video call"],
+  "category": "People",
+  "is_generative_ai": true,
+  "depicts_identifiable_person": false,
+  "people_are_fictional": true,
+  "has_model_release": false,
+  "depicts_recognizable_property": false,
+  "property_is_fictional": true,
+  "has_property_release": false,
+  "generation_provider": "openai",
+  "generation_tool_commercial_rights_confirmed": true,
+  "technical": {
+    "megapixels": 6.3,
+    "file_size_mb": 4.2,
+    "format": "JPEG",
+    "color_profile": "sRGB"
+  }
+}

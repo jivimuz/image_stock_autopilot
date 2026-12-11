@@ -1,0 +1,17 @@
+{
+  "_comment": "Input for `envato_pipeline.py check-eligibility` / `upload`. role must be original_downloadable to ever be eligible; ai_preview assets are informational only and will report allowed_use='internal preview only'.",
+  "role": "original_downloadable",
+  "category": "Graphic Templates",
+  "is_ai_generated": false,
+  "provenance_verified": false,
+  "has_commercial_rights": false,
+  "has_model_release": null,
+  "has_property_release": null,
+  "technical_requirements_met": false,
+  "author_status": {
+    "is_existing_approved_author": false,
+    "approved_categories": [],
+    "category_currently_open_for_submissions": false,
+    "evidence_notes": "Fill in only with real, verifiable account status. Default assumption is false because author applications are currently paused."
+  }
+}

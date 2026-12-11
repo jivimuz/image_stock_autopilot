@@ -1,0 +1,46 @@
+{
+  "niche": "Modern Remote Work",
+  "category": "Business and remote work",
+  "shots": [
+    {
+      "shot_id": "remote-work-001", "subject": "professional working from home", "use_case": "corporate blog hero image about hybrid work policy",
+      "composition": "medium shot, rule-of-thirds, laptop left third", "camera_angle": "eye-level, 35mm equivalent",
+      "lighting": "soft natural window light, morning", "negative_space": "right third clear for text overlay",
+      "aspect_ratios": ["3:2"],
+      "prompt": "A professional in casual business attire working at a sunlit home office desk, laptop open, coffee cup nearby, clean minimalist background, natural morning light, photorealistic",
+      "negative_prompt": "text overlays, logos, watermarks, distorted hands, extra fingers, warped face"
+    },
+    {
+      "shot_id": "remote-work-002", "subject": "minimalist home office setup", "use_case": "interior design / furniture retailer product placement background",
+      "composition": "wide shot, symmetrical, desk centered", "camera_angle": "slightly elevated, 24mm equivalent",
+      "lighting": "diffused daylight, afternoon", "negative_space": "upper third clear for headline",
+      "aspect_ratios": ["16:9"],
+      "prompt": "A minimalist home office with a clean desk, ergonomic chair, potted plant, large window with diffused daylight, neutral color palette, photorealistic interior photography",
+      "negative_prompt": "text, logos, watermarks, clutter, people"
+    },
+    {
+      "shot_id": "remote-work-003", "subject": "person on a video conference call", "use_case": "SaaS landing page feature illustration for video-call software",
+      "composition": "medium close-up, over-the-shoulder laptop screen visible", "camera_angle": "eye-level, 50mm equivalent",
+      "lighting": "soft key light, neutral", "negative_space": "left third clear for product callouts",
+      "aspect_ratios": ["4:5"],
+      "prompt": "A professional on a video conference call at a home desk, laptop screen showing a blurred grid of colleagues, natural expression, soft studio-style lighting, photorealistic",
+      "negative_prompt": "text, logos, watermarks, readable screen content, distorted hands, extra fingers"
+    },
+    {
+      "shot_id": "remote-work-004", "subject": "digital nomad working from a cafe", "use_case": "travel/lifestyle blog illustration about location-independent work",
+      "composition": "medium shot, candid angle, laptop and coffee on table", "camera_angle": "slightly low angle, 35mm equivalent",
+      "lighting": "warm ambient cafe lighting", "negative_space": "right third clear for pull-quote text",
+      "aspect_ratios": ["3:2"],
+      "prompt": "A digital nomad working on a laptop at a cozy cafe table with a coffee cup, warm ambient lighting, candid photographic style, shallow depth of field, photorealistic",
+      "negative_prompt": "text, logos, watermarks, visible brand names, distorted hands"
+    },
+    {
+      "shot_id": "remote-work-005", "subject": "remote team collaborating via screen share", "use_case": "project-management software marketing visual",
+      "composition": "medium shot, hands on keyboard with monitor showing abstract colorful chart", "camera_angle": "eye-level, 50mm equivalent",
+      "lighting": "cool modern office lighting", "negative_space": "bottom third clear for CTA button mockup",
+      "aspect_ratios": ["4:5"],
+      "prompt": "Close-up of hands typing on a keyboard with a monitor displaying an abstract colorful productivity dashboard in the background, modern office lighting, photorealistic, shallow depth of field",
+      "negative_prompt": "text, logos, watermarks, readable UI text, extra fingers, distorted hands"
+    }
+  ]
+}

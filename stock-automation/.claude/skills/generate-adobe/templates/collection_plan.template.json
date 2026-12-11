@@ -1,0 +1,19 @@
+{
+  "_comment": "Each shot needs a distinct commercial use case and a unique (subject, composition, camera_angle) fingerprint. planner.py rejects duplicates mechanically.",
+  "niche": "Modern Remote Work",
+  "category": "Business and remote work",
+  "shots": [
+    {
+      "shot_id": "remote-work-001",
+      "subject": "professional working from home",
+      "use_case": "corporate blog hero image about hybrid work policy",
+      "composition": "medium shot, rule-of-thirds, laptop on left third",
+      "camera_angle": "eye-level, 35mm equivalent",
+      "lighting": "soft natural window light, morning",
+      "negative_space": "right third clear for text overlay",
+      "aspect_ratios": ["3:2", "16:9"],
+      "prompt": "A professional in casual business attire working at a sunlit home office desk, laptop open, coffee cup nearby, clean minimalist background, natural morning light through a window, photorealistic, shot on a full-frame camera with shallow depth of field",
+      "negative_prompt": "text overlays, logos, watermarks, distorted hands, extra fingers, warped face"
+    }
+  ]
+}

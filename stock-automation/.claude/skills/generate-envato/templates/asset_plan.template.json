@@ -1,0 +1,19 @@
+{
+  "_comment": "role must be one of: ai_preview, original_downloadable, research_reference. An AI-generated image can only ever be ai_preview or research_reference here, per core/compliance/envato_rules.py.",
+  "niche": "Minimalist Social Media Template Packs",
+  "category": "Graphic Templates",
+  "assets": [
+    {
+      "asset_id": "preview-concept-001",
+      "role": "ai_preview",
+      "is_ai_generated": true,
+      "description": "AI-generated mockup used only to visualize how the template pack's imagery slot could look in a buyer's feed preview — never shipped in the downloadable .zip."
+    },
+    {
+      "asset_id": "original-photo-001",
+      "role": "original_downloadable",
+      "is_ai_generated": false,
+      "description": "User-supplied original photograph considered for inclusion as a downloadable asset; must pass validate-original before it can be submitted."
+    }
+  ]
+}

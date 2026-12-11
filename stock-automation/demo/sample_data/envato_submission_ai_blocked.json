@@ -1,0 +1,16 @@
+{
+  "role": "original_downloadable",
+  "category": "Stock Photography",
+  "is_ai_generated": true,
+  "provenance_verified": true,
+  "has_commercial_rights": true,
+  "has_model_release": null,
+  "has_property_release": null,
+  "technical_requirements_met": true,
+  "author_status": {
+    "is_existing_approved_author": true,
+    "approved_categories": ["Stock Photography"],
+    "category_currently_open_for_submissions": true,
+    "evidence_notes": "Demo data: deliberately 'ideal' account status, to isolate and prove the AI-content + category-exclusion rules are what block this, not an account problem."
+  }
+}

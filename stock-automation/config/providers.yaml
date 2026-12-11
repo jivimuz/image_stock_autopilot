@@ -1,0 +1,37 @@
+# Provider configuration. Adding a new image-generation provider later:
+#   1. Implement providers/image_generation/<name>_provider.py (subclass
+#      ImageGenerationProvider from providers/image_generation/base.py).
+#   2. Register it in providers/image_generation/registry.py's
+#      _PROVIDER_CLASSES (or call register_provider() at runtime).
+#   3. Add its key to image_generation.priority below and list its model.
+# Nothing else in core/ or the skills needs to change.
+
+image_generation:
+  priority:
+    - openai
+    - google
+  models:
+    openai: "gpt-image-1"
+    google: "imagen-4.0-generate-001"
+
+research:
+  # Research itself is performed by Claude's own WebSearch/WebFetch tools
+  # inside the skill run (see SKILL.md) — there is no separate scraping
+  # API configured here. This section only lists the official sources
+  # the research workflow is required to prioritize.
+  adobe_sources:
+    - "https://helpx.adobe.com/stock/contributor.html"
+    - "https://helpx.adobe.com/stock/contributor/submit-your-content/submit-generative-ai-content/generative-ai-content.html"
+    - "https://trends.google.com/"
+  envato_sources:
+    - "https://elements.envato.com/"
+    - "https://graphicriver.net/"
+    - "https://help.author.envato.com/"
+
+marketplace:
+  adobe:
+    contributor_url: "https://contributor.stock.adobe.com/"
+    browser_profile_dir: ".browser_profiles/adobe_stock"
+  envato:
+    submit_url: "https://author.envato.com/submit"
+    browser_profile_dir: ".browser_profiles/envato"

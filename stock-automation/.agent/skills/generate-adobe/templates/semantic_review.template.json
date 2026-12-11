@@ -1,0 +1,16 @@
+{
+  "_comment": "Claude fills this in by visually inspecting the generated image with its Read tool, per REQUIRED_SEMANTIC_CATEGORIES in core/image_quality/qc.py. Every category must be present or the image auto-fails.",
+  "anatomical_accuracy": {"passed": true, "notes": ""},
+  "hands_and_fingers": {"passed": true, "notes": ""},
+  "faces_and_eyes": {"passed": true, "notes": ""},
+  "object_geometry": {"passed": true, "notes": ""},
+  "lighting_consistency": {"passed": true, "notes": ""},
+  "perspective": {"passed": true, "notes": ""},
+  "shadows": {"passed": true, "notes": ""},
+  "reflections": {"passed": true, "notes": ""},
+  "artifacts": {"passed": true, "notes": ""},
+  "unwanted_text": {"passed": true, "notes": ""},
+  "compression_artifacts": {"passed": true, "notes": ""},
+  "commercial_usability": {"passed": true, "notes": ""},
+  "visual_originality": {"passed": true, "notes": ""}
+}

@@ -1,0 +1,29 @@
+{
+  "images": [
+    {"image_id": "remote-work-001-3_2", "shot_id": "remote-work-001", "title": "Professional working on laptop at sunlit home office desk",
+     "description": "A professional works on a laptop at a clean, minimalist home office desk lit by soft natural morning light, representing modern remote work and digital productivity.",
+     "keywords": ["remote work","home office","work from home","digital nomad","laptop","freelancer","productivity","business professional","modern workspace","morning light"],
+     "category": "People", "is_ai_generated": true, "release_required": false, "release_type": null,
+     "commercial_use_case": "Corporate blog hero image, hybrid-work policy communications, HR recruitment marketing"},
+    {"image_id": "remote-work-002-16_9", "shot_id": "remote-work-002", "title": "Minimalist home office interior with desk and natural light",
+     "description": "A clean, minimalist home office interior featuring an ergonomic desk setup, potted plant, and large window with soft diffused daylight.",
+     "keywords": ["home office","minimalist interior","desk setup","interior design","workspace","ergonomic","natural light","modern office","furniture","indoor plant"],
+     "category": "Objects", "is_ai_generated": true, "release_required": false, "release_type": null,
+     "commercial_use_case": "Furniture retailer product placement background, interior design portfolio"},
+    {"image_id": "remote-work-003-4_5", "shot_id": "remote-work-003", "title": "Professional on a video conference call from a home desk",
+     "description": "A professional takes part in a video conference call from a home desk, laptop screen showing a blurred grid of colleagues under soft studio-style lighting.",
+     "keywords": ["video call","remote meeting","video conference","work from home","laptop","business professional","online meeting","collaboration","digital communication","home office"],
+     "category": "People", "is_ai_generated": true, "release_required": false, "release_type": null,
+     "commercial_use_case": "SaaS landing page feature illustration for video-call software"},
+    {"image_id": "remote-work-004-3_2", "shot_id": "remote-work-004", "title": "Digital nomad working on laptop at a cozy cafe table",
+     "description": "A digital nomad works on a laptop at a warmly lit cafe table with a cup of coffee, illustrating location-independent remote work.",
+     "keywords": ["digital nomad","cafe","laptop","remote work","coffee shop","freelancer","travel lifestyle","location independent","coworking","warm lighting"],
+     "category": "People", "is_ai_generated": true, "release_required": false, "release_type": null,
+     "commercial_use_case": "Travel and lifestyle blog illustration about location-independent work"},
+    {"image_id": "remote-work-005-4_5", "shot_id": "remote-work-005", "title": "Hands typing on keyboard with productivity dashboard on screen",
+     "description": "Close-up of hands typing on a keyboard with a monitor displaying an abstract colorful productivity dashboard under modern office lighting.",
+     "keywords": ["productivity","keyboard","typing","dashboard","project management","collaboration","office technology","data visualization","teamwork","software"],
+     "category": "Technology", "is_ai_generated": true, "release_required": false, "release_type": null,
+     "commercial_use_case": "Project-management software marketing visual"}
+  ]
+}

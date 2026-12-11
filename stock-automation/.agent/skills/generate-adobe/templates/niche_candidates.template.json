@@ -1,0 +1,25 @@
+{
+  "_comment": "Claude fills this from live WebSearch/WebFetch research before running `adobe_pipeline.py score-niches`. Each sub-score is 0-100, assigned from real evidence, not guessed.",
+  "candidates": [
+    {
+      "name": "Modern Remote Work",
+      "category": "Business and remote work",
+      "scores": {
+        "demand": 0,
+        "competition_opportunity": 0,
+        "commercial_usefulness": 0,
+        "visual_differentiation": 0,
+        "production_feasibility": 0
+      },
+      "evidence": {
+        "demand": "cite search-volume/buyer-intent signals found",
+        "competition_opportunity": "cite how saturated existing Adobe Stock results look for this term",
+        "commercial_usefulness": "name the buyer types and use cases",
+        "visual_differentiation": "what makes this collection visually distinct from existing stock",
+        "production_feasibility": "how reliably the chosen image provider can render this subject"
+      },
+      "seasonal_window": null,
+      "notes": ""
+    }
+  ]
+}

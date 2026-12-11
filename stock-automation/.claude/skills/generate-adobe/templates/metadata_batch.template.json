@@ -1,0 +1,18 @@
+{
+  "images": [
+    {
+      "image_id": "remote-work-001",
+      "shot_id": "remote-work-001",
+      "title": "Professional using laptop at sunlit home office desk",
+      "description": "A professional works on a laptop at a clean, minimalist home office desk lit by soft natural morning light, representing modern remote work and digital productivity.",
+      "keywords": ["remote work", "home office", "work from home", "digital nomad", "laptop", "freelancer", "productivity", "business professional", "modern workspace", "video call"],
+      "category": "People",
+      "language": "en",
+      "is_ai_generated": true,
+      "release_required": false,
+      "release_type": null,
+      "commercial_use_case": "Corporate blog hero image, hybrid-work policy communications, HR recruitment marketing",
+      "extra": {"release_filenames": ""}
+    }
+  ]
+}

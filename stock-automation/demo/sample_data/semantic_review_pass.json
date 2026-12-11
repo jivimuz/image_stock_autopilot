@@ -1,0 +1,15 @@
+{
+  "anatomical_accuracy": {"passed": true, "notes": "Proportions look natural."},
+  "hands_and_fingers": {"passed": true, "notes": "Five fingers per hand, no fusion artifacts."},
+  "faces_and_eyes": {"passed": true, "notes": "Symmetrical, natural expression."},
+  "object_geometry": {"passed": true, "notes": "Laptop and desk edges are straight and consistent."},
+  "lighting_consistency": {"passed": true, "notes": "Single consistent light source, shadows match."},
+  "perspective": {"passed": true, "notes": "Vanishing lines consistent with stated camera angle."},
+  "shadows": {"passed": true, "notes": "Shadow direction matches light source."},
+  "reflections": {"passed": true, "notes": "No reflection artifacts on visible glass/screen surfaces."},
+  "artifacts": {"passed": true, "notes": "No warping or smearing detected."},
+  "unwanted_text": {"passed": true, "notes": "No accidental text rendered anywhere in frame."},
+  "compression_artifacts": {"passed": true, "notes": "Clean, no banding or blockiness."},
+  "commercial_usability": {"passed": true, "notes": "Clean background, usable negative space, matches stated use case."},
+  "visual_originality": {"passed": true, "notes": "Not a close duplicate of another shot in this collection."}
+}

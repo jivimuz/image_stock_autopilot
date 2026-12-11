@@ -1,0 +1,43 @@
+# Stock image automation pipeline configuration.
+#
+# IMPORTANT: nothing in this file can override a marketplace policy gate.
+# `adobe.auto_upload` only fires after core/compliance/adobe_rules.py
+# passes. `envato.auto_upload` only fires after
+# core/compliance/envato_rules.py's eligibility gate passes — and, as of
+# the last policy verification (see that file), it currently never will
+# for AI-generated stock photography. That is intentional, not a bug.
+
+defaults:
+  language: en
+  research_enabled: true
+  quality_threshold: 85          # minimum composite QC score (0-100) to pass
+  auto_regenerate_failed: true
+  max_regenerate_attempts: 2
+  auto_metadata: true
+  save_reports: true
+
+generation:
+  images_per_collection: 10
+  min_shots_per_collection: 5
+  aspect_ratios:
+    - "1:1"
+    - "3:2"
+    - "16:9"
+    - "4:5"
+
+adobe:
+  enabled: true
+  auto_upload: true
+  require_compliance_pass: true
+  category_default: "People"
+  headless_browser: false        # Adobe login/MFA needs a visible window first run
+
+envato:
+  enabled: true
+  auto_upload: true
+  require_eligibility_pass: true
+  prohibit_ai_generated_download_assets: true   # acknowledgement flag; the
+                                                 # real, non-overridable rule
+                                                 # lives in
+                                                 # core/compliance/envato_rules.py
+  headless_browser: false

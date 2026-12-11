@@ -1,0 +1,133 @@
+"""Metadata validation + CSV/JSON export, shared by both skills.
+
+Claude (running the skill) drafts the actual title/description/keywords
+text per image — that's a language task, not something a scoring
+function should do. This module:
+  1. validates the draft against the marketplace-agnostic rules the spec
+     calls for (keyword count/stuffing/relevance-shape, no trademark
+     terms, natural language titles), and
+  2. serializes the validated metadata to JSON + the marketplace's CSV
+     layout.
+
+Marketplace-specific extra fields (Adobe's AI-disclosure flags, Envato's
+item/category fields) are passed through as `extra` and merged into the
+per-marketplace exporter in core/compliance/ + the skill's scripts.
+"""
+from __future__ import annotations
+
+import csv
+import json
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
+
+GENERIC_FORBIDDEN_PHRASES = (
+    "generative ai", "ai generated", "ai-generated", "midjourney", "dall-e",
+    "dall·e", "stable diffusion", "firefly", "imagen", "gpt",
+)
+
+TRADEMARK_DENYLIST = (
+    "nike", "apple", "coca-cola", "coca cola", "pepsi", "disney", "marvel",
+    "ferrari", "porsche", "mercedes", "bmw", "google", "microsoft", "sony",
+    "samsung", "adidas", "starbucks", "mcdonald", "lego",
+)
+
+
+@dataclass
+class ImageMetadata:
+    image_id: str
+    shot_id: str
+    title: str
+    description: str
+    keywords: list[str]
+    category: str
+    language: str = "en"
+    is_ai_generated: bool = True
+    release_required: bool = False
+    release_type: str | None = None  # "model", "property", "both", None
+    commercial_use_case: str = ""
+    extra: dict = field(default_factory=dict)
+
+    def validate(self, min_keywords: int = 5, max_keywords: int = 49) -> list[str]:
+        problems = []
+        title_l = self.title.lower()
+        desc_l = self.description.lower()
+        kw_l = [k.lower().strip() for k in self.keywords]
+
+        if not (min_keywords <= len(self.keywords) <= max_keywords):
+            problems.append(f"{len(self.keywords)} keywords outside {min_keywords}-{max_keywords} range")
+        if len(kw_l) != len(set(kw_l)):
+            problems.append("duplicate keywords present (keyword stuffing)")
+
+        for phrase in GENERIC_FORBIDDEN_PHRASES:
+            if phrase in title_l:
+                problems.append(f"title contains forbidden phrase '{phrase}'")
+            if any(phrase in k for k in kw_l):
+                problems.append(f"keywords contain forbidden phrase '{phrase}'")
+
+        for term in TRADEMARK_DENYLIST:
+            if term in title_l or term in desc_l or any(term in k for k in kw_l):
+                problems.append(f"possible trademark reference '{term}' — remove before submission")
+
+        if not self.title.strip():
+            problems.append("title is empty")
+        if len(self.title) > 200:
+            problems.append("title exceeds 200 characters")
+        if not self.commercial_use_case.strip():
+            problems.append("commercial_use_case description is required")
+
+        return problems
+
+
+def load_metadata_batch(path: str | Path) -> list[ImageMetadata]:
+    with open(path, "r", encoding="utf-8") as f:
+        data = json.load(f)
+    return [ImageMetadata(**item) for item in data["images"]]
+
+
+def save_metadata_json(items: list[ImageMetadata], path: str | Path) -> None:
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump({"images": [asdict(i) for i in items]}, f, indent=2, ensure_ascii=False)
+
+
+def save_adobe_csv(items: list[ImageMetadata], filenames: dict[str, str], path: str | Path) -> None:
+    """Adobe Stock bulk-metadata CSV: Filename, Title, Keywords, Category,
+    Releases. `filenames` maps image_id -> actual processed filename."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow(["Filename", "Title", "Keywords", "Category", "Releases"])
+        for item in items:
+            writer.writerow([
+                filenames.get(item.image_id, item.image_id),
+                item.title,
+                ", ".join(item.keywords),
+                item.category,
+                item.extra.get("release_filenames", ""),
+            ])
+
+
+def save_envato_csv(items: list[ImageMetadata], path: str | Path) -> None:
+    """Envato item metadata CSV (used only for ORIGINAL_DOWNLOADABLE assets
+    that passed the eligibility gate — see core/compliance/envato_rules.py).
+    """
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow(["ItemID", "Title", "Description", "Tags", "Category", "License"])
+        for item in items:
+            writer.writerow([
+                item.image_id,
+                item.title,
+                item.description,
+                ", ".join(item.keywords),
+                item.category,
+                item.extra.get("license", "Royalty Free"),
+            ])
+
+
+def validate_batch(items: list[ImageMetadata]) -> dict[str, list[str]]:
+    return {item.image_id: item.validate() for item in items if item.validate()}
