@@ -26,6 +26,7 @@ from the other. Install either or both independently.
 | Envato eligibility gate | **Working**, encodes real, sourced Envato policy, tested — and **by design, currently blocks AI-generated stock photography from being submitted**, because that's what current policy requires |
 | Shutterstock compliance gate | **Working**, encodes real, sourced Shutterstock Contributor policy, tested — **by design, blocks third-party AI-generated contributor submissions** (Shutterstock requires provable copyright ownership) and allows verified original human-created assets |
 | Submission tracking (resumable, idempotent) | **Working**, SQLite-backed, tested |
+| Local storage status & cleanup (`/status`, `/reset_file`) | **Working**, inspects file counts & disk usage across `output/`, `reports/`, `.browser_profiles/`, and safely resets local files (preserving `.gitkeep` & login sessions by default) |
 | Adobe Stock upload | **Real Playwright automation written**, but needs your authenticated browser session (manual login/MFA) — not testable without a live Adobe Contributor account |
 | Envato upload | **Real Playwright automation written**, but gated by the eligibility check above and needs your authenticated author.envato.com session |
 | Shutterstock upload | **Real Playwright automation written** (single asset + bulk CSV metadata upload), gated by the compliance check above and needs your authenticated `submit.shutterstock.com` session |
@@ -38,8 +39,8 @@ login, policy block, changed UI) raises a specific, named error instead.
 
 ```
 stock-automation/
-├── .agent/skills/{generate-adobe,generate-envato,generate-shutterstock}/   # Google Antigravity
-├── .claude/skills/{generate-adobe,generate-envato,generate-shutterstock}/  # Claude Code
+├── .agent/skills/{generate-adobe,generate-envato,generate-shutterstock,status,reset-file}/   # Google Antigravity
+├── .claude/skills/{generate-adobe,generate-envato,generate-shutterstock,status,reset-file}/  # Claude Code
 │   ├── SKILL.md            # full workflow: /generate_adobe, /generate_envato, /generate_shutterstock
 │   ├── references/         # sourced marketplace policy docs
 │   ├── workflows/          # quick workflow-letter → command index
@@ -104,6 +105,8 @@ automatically update the other — re-run:
 cp -r .claude/skills/generate-adobe/. .agent/skills/generate-adobe/
 cp -r .claude/skills/generate-envato/. .agent/skills/generate-envato/
 cp -r .claude/skills/generate-shutterstock/. .agent/skills/generate-shutterstock/
+cp -r .claude/skills/status/. .agent/skills/status/
+cp -r .claude/skills/reset-file/. .agent/skills/reset-file/
 ```
 
 after making changes to keep them in sync.
@@ -142,6 +145,8 @@ profile, invoke the skill from inside Claude Code / Antigravity:
 /generate_adobe
 /generate_envato
 /generate_shutterstock
+/status
+/reset_file
 ```
 
 The agent follows that skill's `SKILL.md` top to bottom — market
@@ -157,6 +162,9 @@ You can also drive any single stage by hand for debugging:
 python3 .claude/skills/generate-adobe/scripts/adobe_pipeline.py status
 python3 .claude/skills/generate-envato/scripts/envato_pipeline.py status
 python3 .claude/skills/generate-shutterstock/scripts/shutterstock_pipeline.py status
+python3 .claude/skills/status/scripts/status.py
+python3 .claude/skills/reset-file/scripts/reset_file.py --dry-run
+python3 .claude/skills/reset-file/scripts/reset_file.py --yes
 ```
 
 ## Tests
