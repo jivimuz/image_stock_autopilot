@@ -55,10 +55,12 @@ logger = get_logger("shutterstock_pipeline")
 def cmd_score_niches(args: argparse.Namespace) -> None:
     candidates = load_candidates(args.input)
     excluded = tracker.niches_already_produced(MARKETPLACE) if args.skip_tracked else set()
-    ranked = rank_candidates(candidates)
+    ranked = rank_candidates(candidates, marketplace=MARKETPLACE)
     out_dir = marketplace_output_dir(MARKETPLACE)
     write_ranking_report(ranked, out_dir / "niche_ranking.json")
-    top = select_top_niche(candidates, exclude=excluded)
+    top = select_top_niche(
+        candidates, exclude=excluded, marketplace=MARKETPLACE, enforce_rules=args.enforce_rules
+    )
     audit_event(SKILL_NAME, "research", "niche_selected", {"niche": top["name"], "score": top["weighted_score"]})
     print(json.dumps({"ranked": ranked, "selected": top}, indent=2))
 
@@ -352,6 +354,7 @@ def main() -> None:
     p = sub.add_parser("score-niches")
     p.add_argument("--input", required=True)
     p.add_argument("--skip-tracked", action="store_true")
+    p.add_argument("--enforce-rules", action="store_true")
     p.set_defaults(func=cmd_score_niches)
 
     p = sub.add_parser("plan-collection")

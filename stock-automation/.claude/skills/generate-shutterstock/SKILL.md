@@ -61,6 +61,10 @@ asks to redo them.
 
 ## Workflow A — Market Research
 
+> **Mandatory Rule (High Demand + Low Competition, AI Image or Vector):**
+> Always start by searching for niches with **high commercial demand (`demand >= 75`) AND low competition (`competition_opportunity >= 70`)**.
+> Researched niches for Shutterstock may target **AI images (`"asset_type": "ai_image"`, restricted to internal `ai_preview` concepting under Shutterstock policy) or vector graphics (`"asset_type": "vector"`)**. Set `"asset_type"` on every candidate.
+
 Use your own WebSearch/WebFetch tools to research commercial buyer
 demand on Shutterstock across priority niches (business and remote work,
 technology, healthcare and wellness, food and beverage, travel and
@@ -78,7 +82,7 @@ commercial_usefulness 20%, visual_differentiation 15%,
 production_feasibility 15%), then rank and auto-select:
 
 ```bash
-python3 scripts/shutterstock_pipeline.py score-niches --input /path/to/candidates.json --skip-tracked
+python3 scripts/shutterstock_pipeline.py score-niches --input /path/to/candidates.json --skip-tracked --enforce-rules
 ```
 
 This writes `output/shutterstock/niche_ranking.json` and selects the top

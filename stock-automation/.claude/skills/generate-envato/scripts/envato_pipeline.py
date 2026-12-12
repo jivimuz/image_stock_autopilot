@@ -55,17 +55,22 @@ def cmd_score_niches(args: argparse.Namespace) -> None:
     correctly rejected it."""
     candidates = load_candidates(args.input)
     excluded = tracker.niches_already_produced(MARKETPLACE) if args.skip_tracked else set()
-    ranked = rank_candidates(candidates)
+    ranked = rank_candidates(candidates, marketplace=MARKETPLACE)
 
     ineligible_categories = {"stock photography", "photos"} if STOCK_PHOTOGRAPHY_EXCLUDED_FROM_REOPENING else set()
     for entry in ranked:
-        entry["policy_ineligible"] = entry["category"].strip().lower() in ineligible_categories
+        non_vector = bool(entry.get("asset_type")) and entry["asset_type"].strip().lower() != "vector"
+        entry["policy_ineligible"] = (
+            entry["category"].strip().lower() in ineligible_categories or non_vector
+        )
         if entry["policy_ineligible"]:
             excluded = excluded | {entry["name"]}
 
     out_dir = marketplace_output_dir(MARKETPLACE)
     write_ranking_report(ranked, out_dir / "niche_ranking.json")
-    top = select_top_niche(candidates, exclude=excluded)
+    top = select_top_niche(
+        candidates, exclude=excluded, marketplace=MARKETPLACE, enforce_rules=args.enforce_rules
+    )
     audit_event("generate-envato", "research", "niche_selected", {"niche": top["name"], "score": top["weighted_score"]})
     print(json.dumps({"ranked": ranked, "selected": top}, indent=2))
 
@@ -272,7 +277,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="generate-envato pipeline CLI")
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p = sub.add_parser("score-niches"); p.add_argument("--input", required=True); p.add_argument("--skip-tracked", action="store_true"); p.set_defaults(func=cmd_score_niches)
+    p = sub.add_parser("score-niches"); p.add_argument("--input", required=True); p.add_argument("--skip-tracked", action="store_true"); p.add_argument("--enforce-rules", action="store_true"); p.set_defaults(func=cmd_score_niches)
 
     p = sub.add_parser("plan-assets"); p.add_argument("--input", required=True); p.set_defaults(func=cmd_plan_assets)
 

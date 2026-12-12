@@ -32,6 +32,10 @@ adobe:
   require_compliance_pass: true
   category_default: "People"
   headless_browser: false        # Adobe login/MFA needs a visible window first run
+  research_rules:
+    allowed_asset_types: ["ai_image", "vector"]
+    min_demand_score: 75
+    min_competition_opportunity_score: 70
 
 envato:
   enabled: true
@@ -42,6 +46,10 @@ envato:
                                                  # lives in
                                                  # core/compliance/envato_rules.py
   headless_browser: false
+  research_rules:
+    allowed_asset_types: ["vector"]             # Envato research MUST target vector graphics only
+    min_demand_score: 70
+    min_competition_opportunity_score: 65
 
 shutterstock:
   enabled: true
@@ -53,3 +61,7 @@ shutterstock:
                                                  # core/compliance/shutterstock_rules.py
   category_default: "People"
   headless_browser: false        # Shutterstock login/MFA needs a visible window first run
+  research_rules:
+    allowed_asset_types: ["ai_image", "vector"]
+    min_demand_score: 75
+    min_competition_opportunity_score: 70

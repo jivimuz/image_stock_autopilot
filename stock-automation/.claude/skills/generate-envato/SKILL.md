@@ -43,6 +43,10 @@ them.
 
 ## Workflow A — Envato Market Research
 
+> **Mandatory Rule (Vector Graphics ONLY):**
+> For Envato, market research **MUST focus exclusively on vector graphics (`"asset_type": "vector"`)** — e.g., vector illustrations, icon packs, seamless vector patterns, flat/isometric vector scenes, vector infographics, UI vector badges/elements (SVG/EPS/AI) — prioritizing **high demand (`demand >= 70`) and low competition (`competition_opportunity >= 65`)**.
+> Every candidate MUST specify `"asset_type": "vector"`. Non-vector candidates (`ai_image`, `photo`, etc.) are automatically rejected.
+
 Use your own WebSearch/WebFetch tools to research:
 
 - Commercial asset demand and marketplace trends on Envato Market /
@@ -61,7 +65,7 @@ shape, same rubric as generate-adobe (demand 30%, competition_opportunity
 production_feasibility 15%), then:
 
 ```bash
-python3 scripts/envato_pipeline.py score-niches --input /path/to/candidates.json --skip-tracked
+python3 scripts/envato_pipeline.py score-niches --input /path/to/candidates.json --skip-tracked --enforce-rules
 ```
 
 **Never select "Stock Photography"** as the niche's category here — it

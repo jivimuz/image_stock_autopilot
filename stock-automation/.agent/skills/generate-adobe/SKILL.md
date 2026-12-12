@@ -44,6 +44,10 @@ never regenerate a shot that already reached `processed` or later).
 
 ## Workflow A — Market Research
 
+> **Mandatory Rule (High Demand + Low Competition, AI Image or Vector):**
+> Always start by searching for niches with **high commercial demand (`demand >= 75`) AND low competition (`competition_opportunity >= 70`)**.
+> Planned assets for Adobe Stock may be **AI images (`"asset_type": "ai_image"`) or vector graphics (`"asset_type": "vector"`)**. Set `"asset_type"` on every candidate.
+
 Use your own WebSearch/WebFetch tools (not a script) to research, for
 several candidate niches drawn from the spec's priority list (business
 and remote work, technology/AI, healthcare and wellness, food and
@@ -67,7 +71,7 @@ commercial_usefulness 20%, visual_differentiation 15%, production_feasibility
 15%) with one sentence of evidence per score. Then rank and auto-select:
 
 ```bash
-python3 scripts/adobe_pipeline.py score-niches --input /path/to/candidates.json --skip-tracked
+python3 scripts/adobe_pipeline.py score-niches --input /path/to/candidates.json --skip-tracked --enforce-rules
 ```
 
 This prints the full ranking and the selected top niche, and writes
