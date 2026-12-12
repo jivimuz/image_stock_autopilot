@@ -14,6 +14,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 ADOBE_CLI = ROOT / ".claude" / "skills" / "generate-adobe" / "scripts" / "adobe_pipeline.py"
 ENVATO_CLI = ROOT / ".claude" / "skills" / "generate-envato" / "scripts" / "envato_pipeline.py"
+SHUTTERSTOCK_CLI = ROOT / ".claude" / "skills" / "generate-shutterstock" / "scripts" / "shutterstock_pipeline.py"
 
 
 def run_cli(cli: Path, *args: str, cwd: Path):
@@ -70,3 +71,23 @@ def test_register_preview_succeeds_and_is_queryable(tmp_path, fake_native_image)
     )
     assert code == 0, out
     assert any(r["image_id"] == "preview-native-1" and r["status"] == "generated" for r in status_result)
+
+
+def test_shutterstock_register_original_and_preview(tmp_path, fake_native_image):
+    code, result, out = run_cli(
+        SHUTTERSTOCK_CLI, "register-original", "--file", str(fake_native_image),
+        "--image-id", "ss-orig-1", "--shot-id", "s1",
+        "--niche", "Shutterstock Test", "--collection", "Shutterstock Test", cwd=tmp_path,
+    )
+    assert code == 0, out
+    assert result["status"] == "registered"
+    assert result["role"] == "original_submission"
+
+    code, result, out = run_cli(
+        SHUTTERSTOCK_CLI, "register-preview", "--file", str(fake_native_image),
+        "--aspect-ratio", "3:2", "--image-id", "ss-prev-1", "--shot-id", "s1",
+        "--niche", "Shutterstock Test", "--collection", "Shutterstock Test", cwd=tmp_path,
+    )
+    assert code == 0, out
+    assert result["status"] == "registered"
+    assert result["role"] == "ai_preview"

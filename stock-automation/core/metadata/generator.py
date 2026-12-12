@@ -129,5 +129,50 @@ def save_envato_csv(items: list[ImageMetadata], path: str | Path) -> None:
             ])
 
 
+def save_shutterstock_csv(
+    items: list[ImageMetadata],
+    filenames: dict[str, str],
+    path: str | Path,
+) -> None:
+    """Shutterstock bulk-metadata CSV (UTF-8):
+    Filename, Description, Keywords, Categories, Editorial, Mature content, Illustration.
+    `filenames` maps image_id -> actual processed filename (e.g. shot_01.jpg).
+    Upload image files first via web uploader or FTPS, then upload this CSV
+    via the portal's CSV button on submit.shutterstock.com.
+    """
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow([
+            "Filename",
+            "Description",
+            "Keywords",
+            "Categories",
+            "Editorial",
+            "Mature content",
+            "Illustration",
+        ])
+        for item in items:
+            categories = item.extra.get("categories")
+            if isinstance(categories, list):
+                cat_str = ",".join(categories)
+            else:
+                cat_str = item.category
+            description = item.description.strip() or item.title.strip()
+            editorial = "yes" if item.extra.get("editorial") else "no"
+            mature = "yes" if item.extra.get("mature_content") else "no"
+            illustration = "yes" if item.extra.get("illustration") else "no"
+            writer.writerow([
+                filenames.get(item.image_id, item.image_id),
+                description,
+                ",".join(item.keywords),
+                cat_str,
+                editorial,
+                mature,
+                illustration,
+            ])
+
+
 def validate_batch(items: list[ImageMetadata]) -> dict[str, list[str]]:
     return {item.image_id: item.validate() for item in items if item.validate()}

@@ -1,8 +1,9 @@
-# Stock Image Autopilot — Adobe Stock & Envato Production Skills
+# Stock Image Autopilot — Adobe Stock, Envato & Shutterstock Production Skills
 
-Two independent AI Agent Skills — `generate-adobe` and `generate-envato`
-— that each run a complete, auditable stock-content production
-pipeline from one command: `/generate_adobe` and `/generate_envato`.
+Three independent AI Agent Skills — `generate-adobe`, `generate-envato`,
+and `generate-shutterstock` — that each run a complete, auditable
+stock-content production pipeline from one command: `/generate_adobe`,
+`/generate_envato`, and `/generate_shutterstock`.
 
 Both skills share infrastructure in `core/` and `providers/` (image
 generation provider abstraction, QC, image processing, metadata
@@ -23,9 +24,11 @@ from the other. Install either or both independently.
 | Metadata validation + CSV/JSON export | **Working**, tested |
 | Adobe Stock compliance rules | **Working**, encodes real, sourced Adobe policy, tested |
 | Envato eligibility gate | **Working**, encodes real, sourced Envato policy, tested — and **by design, currently blocks AI-generated stock photography from being submitted**, because that's what current policy requires |
+| Shutterstock compliance gate | **Working**, encodes real, sourced Shutterstock Contributor policy, tested — **by design, blocks third-party AI-generated contributor submissions** (Shutterstock requires provable copyright ownership) and allows verified original human-created assets |
 | Submission tracking (resumable, idempotent) | **Working**, SQLite-backed, tested |
 | Adobe Stock upload | **Real Playwright automation written**, but needs your authenticated browser session (manual login/MFA) — not testable without a live Adobe Contributor account |
 | Envato upload | **Real Playwright automation written**, but gated by the eligibility check above and needs your authenticated author.envato.com session |
+| Shutterstock upload | **Real Playwright automation written** (single asset + bulk CSV metadata upload), gated by the compliance check above and needs your authenticated `submit.shutterstock.com` session |
 
 Nothing here fabricates a generated image, a QC pass, a compliance
 pass, or an upload confirmation. Every failure mode (no API key, no
@@ -35,33 +38,33 @@ login, policy block, changed UI) raises a specific, named error instead.
 
 ```
 stock-automation/
-├── .agent/skills/{generate-adobe,generate-envato}/   # Google Antigravity
-├── .claude/skills/{generate-adobe,generate-envato}/  # Claude Code
-│   ├── SKILL.md            # full workflow, one command: /generate_adobe or /generate_envato
+├── .agent/skills/{generate-adobe,generate-envato,generate-shutterstock}/   # Google Antigravity
+├── .claude/skills/{generate-adobe,generate-envato,generate-shutterstock}/  # Claude Code
+│   ├── SKILL.md            # full workflow: /generate_adobe, /generate_envato, /generate_shutterstock
 │   ├── references/         # sourced marketplace policy docs
 │   ├── workflows/          # quick workflow-letter → command index
-│   ├── scripts/            # the pipeline CLI (adobe_pipeline.py / envato_pipeline.py)
+│   ├── scripts/            # the pipeline CLI (adobe_pipeline.py / envato_pipeline.py / shutterstock_pipeline.py)
 │   └── templates/          # JSON templates Claude fills in during a run
 ├── config/
 │   ├── config.yaml          # defaults, generation settings, per-marketplace toggles
 │   └── providers.yaml       # image-gen provider priority + marketplace URLs
 ├── providers/
 │   ├── image_generation/    # provider-agnostic interface + OpenAI/Google implementations
-│   ├── marketplace/         # adobe_stock.py, envato.py (Playwright upload automation)
+│   ├── marketplace/         # adobe_stock.py, envato.py, shutterstock.py (Playwright upload automation)
 │   └── research/            # (research itself is done by Claude's own tools; see SKILL.md)
 ├── core/
 │   ├── niche_research/      # scoring rubric (demand 30%, competition 20%, ...)
 │   ├── collection_planner/  # shot-list coherence validation
 │   ├── image_quality/       # technical + semantic QC
 │   ├── image_processing/    # JPEG/sRGB export
-│   ├── metadata/            # title/keyword validation + CSV export
-│   ├── compliance/          # adobe_rules.py, envato_rules.py — the policy engines
+│   ├── metadata/            # title/keyword validation + Adobe/Envato/Shutterstock CSV export
+│   ├── compliance/          # adobe_rules.py, envato_rules.py, shutterstock_rules.py — the policy engines
 │   ├── submission_tracker/  # SQLite tracker, resumable/idempotent
 │   └── common/              # logging, audit trail, retry, path discovery
-├── output/{adobe,envato}/   # generated images, processed JPEGs, metadata, reports
+├── output/{adobe,envato,shutterstock}/   # generated/original images, processed JPEGs, metadata, reports
 ├── reports/                 # submissions_*.sqlite3, audit_trail.jsonl, logs/
 ├── demo/                    # sample-data end-to-end demos (no API keys needed)
-└── tests/                   # 47 pytest tests, all passing
+└── tests/                   # pytest suite, all passing
 ```
 
 ## Setup
@@ -100,6 +103,7 @@ automatically update the other — re-run:
 ```bash
 cp -r .claude/skills/generate-adobe/. .agent/skills/generate-adobe/
 cp -r .claude/skills/generate-envato/. .agent/skills/generate-envato/
+cp -r .claude/skills/generate-shutterstock/. .agent/skills/generate-shutterstock/
 ```
 
 after making changes to keep them in sync.
@@ -109,6 +113,7 @@ after making changes to keep them in sync.
 ```bash
 python3 demo/run_demo_adobe.py
 python3 demo/run_demo_envato.py
+python3 demo/run_demo_shutterstock.py
 ```
 
 Each demo drives the real, unmodified pipeline CLI end-to-end against
@@ -136,6 +141,7 @@ profile, invoke the skill from inside Claude Code / Antigravity:
 ```
 /generate_adobe
 /generate_envato
+/generate_shutterstock
 ```
 
 The agent follows that skill's `SKILL.md` top to bottom — market
@@ -150,6 +156,7 @@ You can also drive any single stage by hand for debugging:
 ```bash
 python3 .claude/skills/generate-adobe/scripts/adobe_pipeline.py status
 python3 .claude/skills/generate-envato/scripts/envato_pipeline.py status
+python3 .claude/skills/generate-shutterstock/scripts/shutterstock_pipeline.py status
 ```
 
 ## Tests

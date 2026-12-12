@@ -1,0 +1,35 @@
+{
+  "images": [
+    {
+      "image_id": "ss-original-001",
+      "shot_id": "ss-original-001",
+      "title": "Minimalist sunlit home office desk with laptop and ceramic mug",
+      "description": "Minimalist sunlit home office desk with an open laptop, ceramic coffee mug, and indoor greenery in natural morning light.",
+      "keywords": [
+        "remote work",
+        "home office",
+        "laptop",
+        "minimalist desk",
+        "workspace",
+        "productivity",
+        "morning light",
+        "modern interior",
+        "business",
+        "freelancer"
+      ],
+      "category": "Business/Finance",
+      "language": "en",
+      "is_ai_generated": false,
+      "release_required": false,
+      "release_type": null,
+      "commercial_use_case": "Corporate blog hero image, remote work article banner, SaaS landing page",
+      "extra": {
+        "filename": "ss-original-001.jpg",
+        "categories": ["Business/Finance", "Interiors"],
+        "editorial": false,
+        "mature_content": false,
+        "illustration": false
+      }
+    }
+  ]
+}

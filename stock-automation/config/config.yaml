@@ -3,9 +3,10 @@
 # IMPORTANT: nothing in this file can override a marketplace policy gate.
 # `adobe.auto_upload` only fires after core/compliance/adobe_rules.py
 # passes. `envato.auto_upload` only fires after
-# core/compliance/envato_rules.py's eligibility gate passes — and, as of
-# the last policy verification (see that file), it currently never will
-# for AI-generated stock photography. That is intentional, not a bug.
+# core/compliance/envato_rules.py's eligibility gate passes.
+# `shutterstock.auto_upload` only fires after
+# core/compliance/shutterstock_rules.py passes — which blocks third-party
+# AI-generated contributor submissions per Shutterstock policy.
 
 defaults:
   language: en
@@ -41,3 +42,14 @@ envato:
                                                  # lives in
                                                  # core/compliance/envato_rules.py
   headless_browser: false
+
+shutterstock:
+  enabled: true
+  auto_upload: true
+  require_compliance_pass: true
+  prohibit_ai_generated_submissions: true       # acknowledgement flag; the
+                                                 # real, non-overridable rule
+                                                 # lives in
+                                                 # core/compliance/shutterstock_rules.py
+  category_default: "People"
+  headless_browser: false        # Shutterstock login/MFA needs a visible window first run

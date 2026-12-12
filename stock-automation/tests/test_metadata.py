@@ -1,4 +1,6 @@
-from core.metadata.generator import ImageMetadata
+import csv
+
+from core.metadata.generator import ImageMetadata, save_shutterstock_csv
 
 
 def make_meta(**overrides):
@@ -39,3 +41,19 @@ def test_rejects_trademark_reference():
 def test_rejects_empty_commercial_use_case():
     problems = make_meta(commercial_use_case="").validate()
     assert any("commercial_use_case" in p for p in problems)
+
+
+def test_save_shutterstock_csv_format(tmp_path):
+    item = make_meta(
+        keywords=["remote work", "home office", "laptop", "desk", "productivity", "workspace", "business"],
+        category="Business/Finance",
+        extra={"categories": ["Business/Finance", "Interiors"], "editorial": False, "mature_content": False, "illustration": False},
+    )
+    csv_path = tmp_path / "metadata_shutterstock.csv"
+    save_shutterstock_csv([item], {"i1": "shot_01.jpg"}, csv_path)
+    with open(csv_path, encoding="utf-8") as f:
+        rows = list(csv.reader(f))
+    assert rows[0] == ["Filename", "Description", "Keywords", "Categories", "Editorial", "Mature content", "Illustration"]
+    assert rows[1][0] == "shot_01.jpg"
+    assert rows[1][3] == "Business/Finance,Interiors"
+    assert rows[1][4:] == ["no", "no", "no"]

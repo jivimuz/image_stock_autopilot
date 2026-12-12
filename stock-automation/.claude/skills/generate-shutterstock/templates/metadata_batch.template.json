@@ -1,0 +1,34 @@
+{
+  "images": [
+    {
+      "image_id": "remote-work-001",
+      "shot_id": "remote-work-001",
+      "title": "Remote worker typing on laptop at sunlit minimalist desk",
+      "description": "Remote worker typing on a laptop at a sunlit minimalist wooden desk with a ceramic coffee mug and indoor plants.",
+      "keywords": [
+        "remote work",
+        "home office",
+        "laptop",
+        "minimalist desk",
+        "workspace",
+        "productivity",
+        "freelancer",
+        "natural light",
+        "modern interior",
+        "business"
+      ],
+      "category": "Business/Finance",
+      "language": "en",
+      "is_ai_generated": false,
+      "release_required": false,
+      "release_type": null,
+      "commercial_use_case": "Corporate blog hero image, hybrid-work communications, SaaS landing page",
+      "extra": {
+        "categories": ["Business/Finance", "Interiors"],
+        "editorial": false,
+        "mature_content": false,
+        "illustration": false
+      }
+    }
+  ]
+}

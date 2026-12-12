@@ -1,0 +1,34 @@
+{
+  "_comment": "Shutterstock prohibits third-party AI-generated submissions. Set role='original_submission' and is_ai_generated=false ONLY for genuinely human-created, copyright-verified assets.",
+  "role": "original_submission",
+  "description": "Remote worker typing on a laptop at a sunlit minimalist wooden desk with coffee mug and indoor plants.",
+  "keywords": [
+    "remote work",
+    "home office",
+    "laptop",
+    "minimalist desk",
+    "workspace",
+    "productivity",
+    "freelancer",
+    "natural light",
+    "modern interior",
+    "business"
+  ],
+  "categories": ["Business/Finance", "Interiors"],
+  "is_ai_generated": false,
+  "provenance_verified": false,
+  "has_commercial_rights": false,
+  "depicts_identifiable_person": false,
+  "has_model_release": false,
+  "depicts_recognizable_property": false,
+  "has_property_release": false,
+  "is_editorial": false,
+  "is_illustration": false,
+  "is_mature_content": false,
+  "technical": {
+    "megapixels": 6.0,
+    "file_size_mb": 3.2,
+    "format": "JPEG",
+    "color_profile": "sRGB"
+  }
+}
