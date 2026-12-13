@@ -32,6 +32,9 @@ research:
     - "https://support.submit.shutterstock.com/s/article/Does-Shutterstock-accept-AI-generated-content"
     - "https://support.submit.shutterstock.com/s/article/Technical-Requirements-for-Images"
     - "https://support.submit.shutterstock.com/s/article/How-do-I-upload-metadata-using-a-CSV-file"
+  vecteezy_sources:
+    - "https://contributors.vecteezy.com/portfolio/upload"
+    - "https://support.vecteezy.com/hc/en-us/sections/360004969012-Submission-Guidelines"
 
 marketplace:
   adobe:
@@ -43,3 +46,6 @@ marketplace:
   shutterstock:
     contributor_url: "https://submit.shutterstock.com/"
     browser_profile_dir: ".browser_profiles/shutterstock"
+  vecteezy:
+    contributor_url: "https://contributors.vecteezy.com/portfolio/upload"
+    browser_profile_dir: ".browser_profiles/vecteezy"

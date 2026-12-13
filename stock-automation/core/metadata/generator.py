@@ -174,5 +174,42 @@ def save_shutterstock_csv(
             ])
 
 
+def save_vecteezy_csv(
+    items: list[ImageMetadata],
+    filenames: dict[str, str],
+    path: str | Path,
+) -> None:
+    """Vecteezy bulk-metadata CSV (UTF-8):
+    Filename, Title, Description, Keywords, AI Generated, AI Software, Editorial.
+    `filenames` maps image_id -> actual processed filename (e.g. vector-001.eps or shot-001.jpg).
+    """
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow([
+            "Filename",
+            "Title",
+            "Description",
+            "Keywords",
+            "AI Generated",
+            "AI Software",
+            "Editorial",
+        ])
+        for item in items:
+            ai_flag = "yes" if item.is_ai_generated else "no"
+            ai_software = item.extra.get("ai_software", "") if item.is_ai_generated else ""
+            editorial = "yes" if item.extra.get("editorial") else "no"
+            writer.writerow([
+                filenames.get(item.image_id, item.image_id),
+                item.title.strip(),
+                item.description.strip(),
+                ", ".join(item.keywords),
+                ai_flag,
+                ai_software,
+                editorial,
+            ])
+
+
 def validate_batch(items: list[ImageMetadata]) -> dict[str, list[str]]:
     return {item.image_id: item.validate() for item in items if item.validate()}

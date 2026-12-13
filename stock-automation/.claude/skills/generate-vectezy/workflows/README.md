@@ -1,0 +1,11 @@
+# /generate_vectezy Workflows (A–I)
+
+- **Workflow A:** Market research & deterministic niche scoring (`score-niches --skip-tracked --enforce-rules`, demand ≥ 75, competition_opportunity ≥ 70)
+- **Workflow B:** Commercial collection plan validation (`plan-collection`)
+- **Workflow C:** Original vector/illustration rendering (`register-original`) or disclosed AI image registration (`register-generated`)
+- **Workflow D:** Visual & technical QC (`run-qc`) + near-duplicate check (`check-duplicates`)
+- **Workflow E:** JPEG/sRGB processing (`process-image`, ≥ 4.0 MP, ≤ 50 MB)
+- **Workflow F:** Vecteezy SEO metadata validation (Title < 100 chars, 20–30 keywords) & CSV export (`validate-metadata`)
+- **Workflow G:** Vecteezy compliance gate (`check-compliance`)
+- **Workflow H:** Authenticated browser upload to `https://contributors.vecteezy.com/portfolio/upload` (`login`, `upload`)
+- **Workflow I:** SQLite submission tracker status (`status`)

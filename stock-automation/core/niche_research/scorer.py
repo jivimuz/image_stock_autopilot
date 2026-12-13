@@ -58,6 +58,12 @@ MARKETPLACE_RESEARCH_RULES: dict[str, dict] = {
         "min_demand": 70,
         "min_competition_opportunity": 65,
     },
+    "vecteezy": {
+        "allowed_asset_types": ("vector", "ai_image"),
+        "require_asset_type": False,
+        "min_demand": 75,
+        "min_competition_opportunity": 70,
+    },
 }
 
 

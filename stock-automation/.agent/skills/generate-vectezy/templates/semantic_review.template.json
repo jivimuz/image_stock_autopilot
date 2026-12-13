@@ -1,0 +1,15 @@
+{
+  "anatomical_accuracy": { "passed": true, "notes": "N/A vector emblem" },
+  "hands_and_fingers": { "passed": true, "notes": "No hands depicted" },
+  "faces_and_eyes": { "passed": true, "notes": "Clean geometric shapes only" },
+  "object_geometry": { "passed": true, "notes": "Crisp balanced geometry" },
+  "lighting_consistency": { "passed": true, "notes": "Flat editorial color palette" },
+  "perspective": { "passed": true, "notes": "Consistent flat 2D composition" },
+  "shadows": { "passed": true, "notes": "Clean flat vector aesthetic" },
+  "reflections": { "passed": true, "notes": "No unintended reflections" },
+  "artifacts": { "passed": true, "notes": "Zero rendering artifacts" },
+  "unwanted_text": { "passed": true, "notes": "No unintended or garbled text" },
+  "compression_artifacts": { "passed": true, "notes": "Clean lossless or high-quality export" },
+  "commercial_usability": { "passed": true, "notes": "High commercial usability" },
+  "visual_originality": { "passed": true, "notes": "Original vector design" }
+}
