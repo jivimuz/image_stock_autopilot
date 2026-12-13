@@ -1,0 +1,26 @@
+{
+  "_comment": "Etsy requires Title <=140 chars, <=13 tags (<=20 chars each), 1-5 files (<=20MB, <=70-char safe filename, .svg/.eps inside .zip), >=1 listing photo, and AI disclosure in description if is_ai_generated=true.",
+  "title": "Minimalist Botanical Eco Badge SVG Bundle, 9 Organic Logo Seals EPS PNG, Small Business Packaging Clipart Instant Download",
+  "description": "Instant digital download featuring 9 minimalist eco-friendly botanical vector badges and organic seals. Includes SVG, EPS 10, and 300 DPI transparent PNG files in a single ZIP archive.",
+  "tags": [
+    "botanical svg", "eco badge svg", "organic seal", "logo bundle", "minimalist svg",
+    "packaging label", "small business", "cricut bundle", "vector clipart", "leaf emblem",
+    "skincare logo", "instant download", "digital bundle"
+  ],
+  "price_usd": 3.99,
+  "digital_files": [
+    {
+      "filename": "botanical-eco-badges-bundle.zip",
+      "file_size_mb": 2.4
+    }
+  ],
+  "listing_photos": [
+    "mockup-hero.jpg",
+    "mockup-grid.jpg"
+  ],
+  "is_ai_generated": false,
+  "is_prompt_bundle": false,
+  "is_ai_instructional_guide": false,
+  "provenance_verified": true,
+  "has_commercial_rights": true
+}

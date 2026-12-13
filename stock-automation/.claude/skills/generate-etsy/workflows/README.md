@@ -1,0 +1,11 @@
+# /generate_etsy Workflows (A–I)
+
+- **Workflow A:** Market research & deterministic niche scoring (`score-niches --skip-tracked --enforce-rules`, demand ≥ 75, competition_opportunity ≥ 70)
+- **Workflow B:** Digital bundle & listing plan validation (`plan-collection`)
+- **Workflow C:** Original vector bundle creation (EPS 10 + SVG + PNG in `.zip` ≤ 20 MB) + listing mockup rendering (`register-original`)
+- **Workflow D:** Visual & technical QC (`run-qc`) + near-duplicate check (`check-duplicates`)
+- **Workflow E:** Listing mockup JPEG/sRGB processing (`process-image`)
+- **Workflow F:** Etsy SEO metadata validation (Title ≤ 140 chars, 13 tags ≤ 20 chars) & CSV export (`validate-metadata`)
+- **Workflow G:** Etsy Digital Downloads compliance gate (`check-compliance`)
+- **Workflow H:** Authenticated Shop Manager listing creation at `etsy.com/your/shops/me/tools/listings/create` (`login`, `upload`)
+- **Workflow I:** SQLite submission tracker status (`status`)

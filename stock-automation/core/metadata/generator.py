@@ -211,5 +211,46 @@ def save_vecteezy_csv(
             ])
 
 
+def save_etsy_csv(
+    items: list[ImageMetadata],
+    filenames: dict[str, str],
+    path: str | Path,
+) -> None:
+    """Etsy digital listing metadata CSV (UTF-8):
+    Filename, Title, Description, Tags, Price USD, Category, Digital Files, AI Disclosed.
+    """
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow([
+            "Filename",
+            "Title",
+            "Description",
+            "Tags",
+            "Price USD",
+            "Category",
+            "Digital Files",
+            "AI Disclosed",
+        ])
+        for item in items:
+            price = item.extra.get("price_usd", 3.99)
+            digital_files = item.extra.get("digital_files", [filenames.get(item.image_id, item.image_id)])
+            if isinstance(digital_files, list):
+                df_str = "; ".join(str(x) for x in digital_files)
+            else:
+                df_str = str(digital_files)
+            writer.writerow([
+                filenames.get(item.image_id, item.image_id),
+                item.title.strip(),
+                item.description.strip(),
+                ", ".join(item.keywords[:13]),
+                f"{float(price):.2f}",
+                item.category,
+                df_str,
+                "yes" if item.is_ai_generated else "no",
+            ])
+
+
 def validate_batch(items: list[ImageMetadata]) -> dict[str, list[str]]:
     return {item.image_id: item.validate() for item in items if item.validate()}

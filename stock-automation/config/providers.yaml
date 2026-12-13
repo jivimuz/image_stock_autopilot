@@ -35,6 +35,9 @@ research:
   vecteezy_sources:
     - "https://contributors.vecteezy.com/portfolio/upload"
     - "https://support.vecteezy.com/hc/en-us/sections/360004969012-Submission-Guidelines"
+  etsy_sources:
+    - "https://www.etsy.com/your/shops/me/tools/listings/create"
+    - "https://help.etsy.com/hc/en-us/articles/115015628347-How-to-Manage-Digital-Listings"
 
 marketplace:
   adobe:
@@ -49,3 +52,6 @@ marketplace:
   vecteezy:
     contributor_url: "https://contributors.vecteezy.com/portfolio/upload"
     browser_profile_dir: ".browser_profiles/vecteezy"
+  etsy:
+    create_listing_url: "https://www.etsy.com/your/shops/me/tools/listings/create"
+    browser_profile_dir: ".browser_profiles/etsy"

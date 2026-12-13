@@ -1,6 +1,6 @@
 # Niche Research & Asset-Type Rules
 
-Whenever running `/generate_adobe`, `/generate_shutterstock`, `/generate_envato`, or `/generate_vectezy`, ALWAYS follow these rules from the very start of Workflow A (Market Research):
+Whenever running `/generate_adobe`, `/generate_shutterstock`, `/generate_envato`, `/generate_vectezy`, or `/generate_etsy`, ALWAYS follow these rules from the very start of Workflow A (Market Research):
 
 ## 0. Default Creative Focus & Autonomous Execution (All Marketplaces)
 - **Autonomous Execution:** Proceed end-to-end automatically (research, niche selection, asset rendering, QC, metadata, compliance, and portal upload/submission) without pausing to ask the user for confirmation between steps. Only stop on true hard blocks (CAPTCHA / bot verification, login/MFA, tax-form blocks, or policy violations).
@@ -30,3 +30,9 @@ Whenever running `/generate_adobe`, `/generate_shutterstock`, `/generate_envato`
 - **Allowed Asset Types:** **`vector`** (default: original vector logos, silhouettes, emblems, greeting cards, and icons at ≥4.0 MP sRGB JPEG / EPS 10 / SVG) OR **`ai_image`** (only if explicitly requested, with mandatory AI disclosure checkbox + AI software name; never Editorial).
 - **Strict Metadata Rules:** Unique Title **under 100 characters** (Title Case, no `. , ; !`), and **20–30** relevant English keywords (Vecteezy search indexes keywords only).
 - Set `"asset_type": "vector"` (or `"ai_image"` when requested) on every candidate in `niche_candidates.json` and run `score-niches --skip-tracked --enforce-rules`.
+
+## 5. Etsy Digital Downloads (`/generate_etsy`)
+- **Mandatory Niche Criteria:** Research and select a digital download niche with **high buyer demand (`demand >= 75`) AND low competition (`competition_opportunity >= 70`)**.
+- **Allowed Asset Types:** **`vector`** (default: curated SVG + EPS 10 + 300 DPI PNG bundles packaged in a `.zip` ≤ 20 MB with clean listing mockups) OR **`ai_image`** (only if explicitly requested, with mandatory AI disclosure in the listing description; never AI prompt bundles or AI-written instructional guides).
+- **Budget-Friendly Pricing (Under $5 Target):** Default listing price **`$2.99–$4.99`** (under `$5`).
+- **Strict Etsy SEO & File Rules:** Title ≤ 140 chars, 13 multi-word tags (each ≤ 20 chars), 1–5 downloadable files (≤ 20 MB each, filenames ≤ 70 chars using `A-Z 0-9 . _ -`, `.svg`/`.eps` inside `.zip`).

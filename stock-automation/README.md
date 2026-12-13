@@ -1,9 +1,10 @@
-# Stock Image Autopilot — Adobe Stock, Envato, Shutterstock & Vecteezy Production Skills
+# Stock Image Autopilot — Adobe Stock, Envato, Shutterstock, Vecteezy & Etsy Production Skills
 
-Four independent AI Agent Skills — `generate-adobe`, `generate-envato`,
-`generate-shutterstock`, and `generate-vectezy` — that each run a complete,
-auditable stock-content production pipeline from one command: `/generate_adobe`,
-`/generate_envato`, `/generate_shutterstock`, and `/generate_vectezy`.
+Five independent AI Agent Skills — `generate-adobe`, `generate-envato`,
+`generate-shutterstock`, `generate-vectezy`, and `generate-etsy` — that each
+run a complete, auditable stock/digital-product production pipeline from one
+command: `/generate_adobe`, `/generate_envato`, `/generate_shutterstock`,
+`/generate_vectezy`, and `/generate_etsy`.
 
 Both skills share infrastructure in `core/` and `providers/` (image
 generation provider abstraction, QC, image processing, metadata
@@ -26,12 +27,14 @@ from the other. Install either or both independently.
 | Envato eligibility gate | **Working**, encodes real, sourced Envato policy, tested — and **by design, currently blocks AI-generated stock photography from being submitted**, because that's what current policy requires |
 | Shutterstock compliance gate | **Working**, encodes real, sourced Shutterstock Contributor policy, tested — **by design, blocks third-party AI-generated contributor submissions** (Shutterstock requires provable copyright ownership) and allows verified original human-created assets |
 | Vecteezy compliance gate | **Working**, encodes real, sourced Vecteezy Contributor policy, tested — enforces Title <100 chars, 20–30 keywords, vector/photo technical limits, and mandatory AI software disclosure (non-Editorial) |
+| Etsy compliance gate | **Working**, encodes real, sourced Etsy Digital Downloads policy, tested — enforces Title ≤140 chars, ≤13 tags (≤20 chars), 1–5 files (≤20 MB, `.svg`/`.eps` in `.zip`), and AI disclosure / Creativity Standards |
 | Submission tracking (resumable, idempotent) | **Working**, SQLite-backed, tested |
 | Local storage status & cleanup (`/status`, `/reset_file`) | **Working**, inspects file counts & disk usage across `output/`, `reports/`, `.browser_profiles/`, and safely resets local files (preserving `.gitkeep` & login sessions by default) |
 | Adobe Stock upload | **Real Playwright automation written**, but needs your authenticated browser session (manual login/MFA) — not testable without a live Adobe Contributor account |
 | Envato upload | **Real Playwright automation written**, but gated by the eligibility check above and needs your authenticated author.envato.com session |
 | Shutterstock upload | **Real Playwright automation written** (single asset + bulk CSV metadata upload), gated by the compliance check above and needs your authenticated `submit.shutterstock.com` session |
 | Vecteezy upload | **Real Playwright automation written**, gated by the Vecteezy compliance check above and needs your authenticated `contributors.vecteezy.com` session |
+| Etsy digital listing | **Real Playwright automation written**, gated by the Etsy compliance check above and needs your authenticated `etsy.com/your/shops/me` session |
 
 Nothing here fabricates a generated image, a QC pass, a compliance
 pass, or an upload confirmation. Every failure mode (no API key, no
@@ -41,9 +44,9 @@ login, policy block, changed UI) raises a specific, named error instead.
 
 ```
 stock-automation/
-├── .agent/skills/{generate-adobe,generate-envato,generate-shutterstock,generate-vectezy,status,reset-file}/   # Google Antigravity
-├── .claude/skills/{generate-adobe,generate-envato,generate-shutterstock,generate-vectezy,status,reset-file}/  # Claude Code
-│   ├── SKILL.md            # full workflow: /generate_adobe, /generate_envato, /generate_shutterstock, /generate_vectezy
+├── .agent/skills/{generate-adobe,generate-envato,generate-shutterstock,generate-vectezy,generate-etsy,status,reset-file}/   # Google Antigravity
+├── .claude/skills/{generate-adobe,generate-envato,generate-shutterstock,generate-vectezy,generate-etsy,status,reset-file}/  # Claude Code
+│   ├── SKILL.md            # full workflow: /generate_adobe, /generate_envato, /generate_shutterstock, /generate_vectezy, /generate_etsy
 │   ├── references/         # sourced marketplace policy docs
 │   ├── workflows/          # quick workflow-letter → command index
 │   ├── scripts/            # the pipeline CLI (adobe_pipeline.py / envato_pipeline.py / shutterstock_pipeline.py)
