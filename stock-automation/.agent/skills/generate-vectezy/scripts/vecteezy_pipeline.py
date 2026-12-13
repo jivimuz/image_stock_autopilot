@@ -142,7 +142,7 @@ def cmd_run_qc(args: argparse.Namespace) -> None:
     tracker.upsert(tracker.SubmissionRecord(
         image_id=args.image_id, marketplace=MARKETPLACE, niche=args.niche,
         collection=args.collection, shot_id=args.shot_id, file_path=args.file,
-        status=status, phash=report.technical.phash,
+        status=status,
         rejection_reason="; ".join(report.rejection_reasons) or None,
     ))
     audit_event(SKILL_NAME, "qc", status, {
