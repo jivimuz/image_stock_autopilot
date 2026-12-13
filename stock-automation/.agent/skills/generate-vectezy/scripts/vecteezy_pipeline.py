@@ -9,6 +9,7 @@ Deterministic, auditable steps for Workflows A–I:
 from __future__ import annotations
 
 import argparse
+from dataclasses import asdict
 import json
 import sys
 from pathlib import Path
@@ -149,7 +150,7 @@ def cmd_run_qc(args: argparse.Namespace) -> None:
         "image_id": args.image_id, "passed": report.passed,
         "reasons": report.rejection_reasons,
     })
-    print(json.dumps(report.to_dict(), indent=2))
+    print(json.dumps(asdict(report), indent=2))
     if not report.passed:
         sys.exit(2)
 
