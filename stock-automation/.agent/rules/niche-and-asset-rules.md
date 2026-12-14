@@ -4,8 +4,11 @@ Whenever running `/generate_adobe`, `/generate_shutterstock`, `/generate_envato`
 
 ## 0. Default Creative Focus & Autonomous Execution (All Marketplaces)
 - **Autonomous Execution:** Proceed end-to-end automatically (research, niche selection, asset rendering, QC, metadata, compliance, and portal upload/submission) without pausing to ask the user for confirmation between steps. Only stop on true hard blocks (CAPTCHA / bot verification, login/MFA, tax-form blocks, or policy violations).
-- **Preferred Content Style:** Unless the user explicitly requests another style, **ALWAYS focus on scalable vector logo marks, minimalist silhouettes (animals, nature, coffee/food, lifestyle, celestial), aesthetic emblems/badges, monoline crests, and clean commercial icons** (`"asset_type": "vector"`).
-- **Avoid by Default:** Do NOT default to abstract backgrounds, technical network/infographic diagrams, or PowerPoint decks unless explicitly requested — prioritize high-converting vector logos, silhouettes, emblems, and icons.
+- **Preferred Content Style (All Marketplaces):** Unless the user explicitly requests another style, **ALWAYS create vibrant, clean, cel-shaded flat-vector / kawaii-cartoon clipart & illustration style** (`"asset_type": "vector"`):
+  - **Linework & Shading:** Crisp, uniform dark-brown/charcoal outlines (`#3B2820` / `#2E1E18`, rounded caps & joins), vibrant flat cel-shaded color fills, soft crescent shadow bands, crisp white glossy highlights, and rosy cheeks + sparkling eyes on cute animal/character mascots.
+  - **Subjects (High Commercial Variety — Avoid Similar Content):** Fresh fruits & vegetables (kiwi, tomato, chili, eggplant, avocado, tropical fruit sets), adorable cartoon animals (chick, bunny, cat, octopus, bird, lion cub, koi fish, deer, camel), charming everyday objects (scooter, glass of water, gaming gear, botanical sprigs, flowers), and festive/seasonal mascots.
+  - **Backgrounds:** Clean solid or soft pastel backgrounds (white, soft cream, pastel lime, mint/teal, sky blue, warm peach) — **vary background color and subject across every item in a batch** so assets look lively and never trigger "Similar Content" rejections.
+- **Avoid by Default:** Do NOT default to abstract backgrounds, technical network/infographic diagrams, sterile monochrome icons, or PowerPoint decks unless explicitly requested.
 - **Envato GraphicRiver Default Categories:** Target **`Logo Templates`** (`logo-templates/*`), **`Vectors`** (`vectors/decorative/decorative-symbols`, `vectors/objects/*`), or **`Icons`** (`icons`).
 
 ## 1. Adobe Stock (`/generate_adobe`)
