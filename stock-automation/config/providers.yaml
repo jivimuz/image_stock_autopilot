@@ -38,6 +38,9 @@ research:
   etsy_sources:
     - "https://www.etsy.com/your/shops/me/tools/listings/create"
     - "https://help.etsy.com/hc/en-us/articles/115015628347-How-to-Manage-Digital-Listings"
+  magnific_sources:
+    - "https://contributor.magnific.com/"
+    - "https://contributor.magnific.com/access-request"
 
 marketplace:
   adobe:
@@ -55,3 +58,9 @@ marketplace:
   etsy:
     create_listing_url: "https://www.etsy.com/your/shops/me/tools/listings/create"
     browser_profile_dir: ".browser_profiles/etsy"
+  magnific:
+    contributor_url: "https://contributor.magnific.com/"
+    access_request_url: "https://contributor.magnific.com/access-request"
+    sftp_host: "uploads.magnific.com"
+    sftp_port: 60022
+    browser_profile_dir: ".browser_profiles/magnific"

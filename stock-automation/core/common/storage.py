@@ -13,7 +13,7 @@ from pathlib import Path
 
 from core.common.paths import OUTPUT_DIR, PROJECT_ROOT, REPORTS_DIR
 
-MARKETPLACES = ("adobe", "envato", "shutterstock", "vecteezy", "etsy")
+MARKETPLACES = ("adobe", "envato", "shutterstock", "vecteezy", "etsy", "magnific")
 BROWSER_PROFILES_DIR = PROJECT_ROOT / ".browser_profiles"
 _PROFILE_SUBDIRS = {
     "adobe": "adobe_stock",
@@ -21,6 +21,7 @@ _PROFILE_SUBDIRS = {
     "shutterstock": "shutterstock",
     "vecteezy": "vecteezy",
     "etsy": "etsy",
+    "magnific": "magnific",
 }
 
 

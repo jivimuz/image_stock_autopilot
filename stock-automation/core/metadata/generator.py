@@ -252,5 +252,32 @@ def save_etsy_csv(
             ])
 
 
+def save_magnific_csv(
+    items: list[ImageMetadata],
+    filenames: dict[str, str],
+    path: str | Path,
+) -> None:
+    """Magnific Contributor bulk-metadata CSV (UTF-8, semicolon-friendly standard):
+    File name, Title, Keywords, Prompt, Model.
+    Appends `_ai_generated` tag automatically when `item.is_ai_generated` is True.
+    """
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow(["File name", "Title", "Keywords", "Prompt", "Model"])
+        for item in items:
+            kws = list(item.keywords)
+            if item.is_ai_generated and "_ai_generated" not in [k.lower() for k in kws]:
+                kws.append("_ai_generated")
+            writer.writerow([
+                filenames.get(item.image_id, item.image_id),
+                item.title.strip(),
+                ",".join(kws),
+                item.extra.get("ai_prompt", "") if item.is_ai_generated else "",
+                item.extra.get("ai_model", "") if item.is_ai_generated else "",
+            ])
+
+
 def validate_batch(items: list[ImageMetadata]) -> dict[str, list[str]]:
     return {item.image_id: item.validate() for item in items if item.validate()}

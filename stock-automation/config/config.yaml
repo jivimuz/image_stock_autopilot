@@ -86,3 +86,15 @@ etsy:
     allowed_asset_types: ["vector", "ai_image"]
     min_demand_score: 75
     min_competition_opportunity_score: 70
+
+magnific:
+  enabled: true
+  auto_upload: true
+  require_compliance_pass: true
+  sftp_host: "uploads.magnific.com"
+  sftp_port: 60022
+  headless_browser: false
+  research_rules:
+    allowed_asset_types: ["vector", "ai_image"]
+    min_demand_score: 75
+    min_competition_opportunity_score: 70
