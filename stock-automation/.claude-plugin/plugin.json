@@ -1,0 +1,21 @@
+{
+  "name": "stock-automation",
+  "version": "1.0.0",
+  "description": "Autonomous stock-content production pipelines for Adobe Stock, Envato, Shutterstock, Vecteezy, Etsy Digital Downloads and Magnific Contributor — market research, niche selection, collection planning, image/vector generation, quality control, metadata, marketplace-specific compliance checks and (when authenticated) upload, all driven by one slash command per marketplace (/generate_adobe, /generate_envato, /generate_etsy, /generate_magnific, /generate_shutterstock, /generate_vectezy), plus /status and /reset_file utilities.",
+  "author": {
+    "name": "jivimuz"
+  },
+  "homepage": "https://github.com/jivimuz/image_stock_autopilot",
+  "repository": "https://github.com/jivimuz/image_stock_autopilot",
+  "license": "MIT",
+  "keywords": [
+    "stock-photography",
+    "adobe-stock",
+    "envato",
+    "shutterstock",
+    "vecteezy",
+    "etsy",
+    "image-generation",
+    "automation"
+  ]
+}
