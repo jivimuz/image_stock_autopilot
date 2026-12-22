@@ -92,11 +92,30 @@ first, registering the result with `register-generated`/
 
 ### Installing the skills
 
-**Claude Code:** the `.claude/skills/generate-adobe/` and
-`.claude/skills/generate-envato/` directories are already in the
-Claude Code skill format — if this repo is your project root (or
-symlinked/copied into one), Claude Code picks them up automatically.
-Run `/generate_adobe` or `/generate_envato` in a Claude Code session.
+**Option A — Claude Code plugin marketplace (works from any project):**
+
+```
+/plugin marketplace add jivimuz/image_stock_autopilot
+/plugin install stock-automation@image-stock-autopilot
+```
+
+This reads `.claude-plugin/marketplace.json` at the repo root, which
+points at the `stock-automation` plugin (`.claude-plugin/plugin.json` +
+`skills/`, a set of symlinks into `.claude/skills/` so there is one
+source of truth). Once installed, every skill below is available in
+**any** Claude Code project, not just when this repo is your working
+directory — `core/common/paths.py` locates its own `core/`, `providers/`
+and `config/` directories relative to the script file itself, so it
+resolves correctly wherever Claude Code places the installed plugin.
+
+**Option B — project-local (no install step):** the
+`.claude/skills/generate-adobe/` and `.claude/skills/generate-envato/`
+directories are already in the Claude Code skill format — if this repo
+is your project root (or symlinked/copied into one), Claude Code picks
+them up automatically with no `/plugin` command needed.
+
+Run `/generate_adobe` or `/generate_envato` (or any of the other skills
+below) in a Claude Code session either way.
 
 **Google Antigravity:** copy (or symlink) `.agent/skills/generate-adobe/`
 and `.agent/skills/generate-envato/` into your Antigravity workspace's

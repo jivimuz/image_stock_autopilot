@@ -1,0 +1,31 @@
+{
+  "name": "image-stock-autopilot",
+  "owner": {
+    "name": "jivimuz"
+  },
+  "metadata": {
+    "description": "Autonomous stock-content production skills (Adobe Stock, Envato, Shutterstock, Vecteezy, Etsy, Magnific Contributor) for Claude Code.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "stock-automation",
+      "source": "./stock-automation",
+      "description": "Market research → niche selection → collection planning → image/vector generation → QC → metadata → marketplace compliance → upload pipelines for Adobe Stock, Envato, Shutterstock, Vecteezy, Etsy and Magnific Contributor, one slash command per marketplace.",
+      "version": "1.0.0",
+      "author": {
+        "name": "jivimuz"
+      },
+      "keywords": [
+        "stock-photography",
+        "adobe-stock",
+        "envato",
+        "shutterstock",
+        "vecteezy",
+        "etsy",
+        "automation"
+      ],
+      "strict": false
+    }
+  ]
+}
